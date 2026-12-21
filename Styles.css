@@ -1547,3 +1547,28 @@ h1 { font-size: 5rem; line-height: 1; margin: 1.5rem 0; font-weight: 800; }
         background: rgba(15, 23, 42, 0.9);
     }
 }
+/* Mobile only: keep the contact button and form above the footer bar */
+@media (max-width: 768px) {
+    body .chat-trigger {
+        bottom: calc(var(--peek, 64px) + 14px) !important;
+    }
+    body .chat-widget {
+        bottom: calc(var(--peek, 64px) + 74px) !important;
+        max-height: calc(100vh - var(--peek, 64px) - 150px);
+        max-height: calc(100dvh - var(--peek, 64px) - 150px);
+        overflow-y: auto;
+    }
+}
+
+/* Mobile only: readable text and compact spacing inside the chat box */
+@media (max-width: 768px) {
+    body .chat-body { min-height: 0; overflow-y: auto; padding: 14px; gap: 10px; }
+    body .chat-timestamp { background: transparent; color: #334155; font-size: 0.75rem; margin: 0 auto; padding: 0; }
+    body .chat-bubble { color: #1e293b; margin-bottom: 0; }
+    body .chat-form { padding: 10px 14px; gap: 8px; flex-shrink: 0; }
+    body .chat-form .input-group { margin-bottom: 0; }
+    body .chat-form textarea { height: 56px; }
+    body .chat-header { padding: 10px 16px; }
+    body .chat-form input, body .chat-form textarea { padding: 7px 10px; font-size: 16px; color: #0f172a; background: #fff; border: 1px solid #94a3b8; }
+    body .chat-form ::placeholder { color: #64748b; }
+}
