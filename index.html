@@ -1463,6 +1463,17 @@
             opacity: 1 !important;
             transform: translateY(0) !important;
         }
+        /* Phones only: dim the page behind the open chat box */
+        @media (max-width: 768px) {
+            body:has(.chat-widget[style*="flex"])::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 1105;
+                background: rgba(15, 23, 42, 0.55);
+            }
+            .chat-widget[style*="flex"] { z-index: 1110 !important; }
+        }
     </style>
 </head>
 <body>
