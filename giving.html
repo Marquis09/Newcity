@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -479,7 +478,7 @@
            TABLET LAYOUT
            ========================================================== */
 
-        @media (max-width: 868px) {
+        @media (max-width: 768px) {
             .mobile-menu-toggle {
                 display: flex;
             }
@@ -994,6 +993,20 @@
             .reveal {
                 transition: none !important;
             }
+        }
+        /* Keep tablet navigation on one line, as on the other pages */
+        .nav-links a, .nav-button { white-space: nowrap; }
+        @media (min-width: 769px) and (max-width: 960px) {
+            .nav-links { gap: 18px; }
+            .nav-button { padding: 10px 16px; }
+        }
+        /* Tablet only: stack the wording above the payment form */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .giving-grid { flex-direction: column; align-items: center; gap: 40px; }
+            .giving-info { text-align: center; padding-top: 0; }
+            .giving-info p { margin: 0 auto 24px; }
+            .giving-stats-mini { justify-content: center; }
+            .giving-card-wrapper { flex: none; max-width: 640px; }
         }
     </style>
 </head>

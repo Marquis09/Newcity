@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -602,7 +601,7 @@
            TABLET & MOBILE
            ========================================= */
 
-        @media (max-width: 900px) {
+        @media (max-width: 768px) {
             :root {
                 --nav-height: 72px;
             }
@@ -906,6 +905,123 @@
                 transition: none !important;
             }
         }
+        /* ==========================================================
+           TALL SNOW PANEL BESIDE THE WELCOME TEXT
+           ========================================================== */
+        .welcome-split {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 56px;
+            align-items: center;
+            text-align: left;
+        }
+        .welcome-split p { margin-left: 0; margin-right: 0; }
+        .welcome-panel {
+            grid-column: 2;
+            grid-row: 1;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            height: 440px;
+            border-radius: 170px 170px 20px 20px;
+            background: linear-gradient(160deg, var(--primary-dark), var(--primary) 65%, #a8406f);
+        }
+        .welcome-split > div:last-child { grid-column: 1; grid-row: 1; }
+        .welcome-panel video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            mix-blend-mode: screen;
+        }
+        @media (max-width: 768px) {
+            .welcome-split { display: flex; flex-direction: column; gap: 24px; text-align: center; }
+            .welcome-panel { width: 100%; height: 220px; border-radius: 110px 110px 20px 20px; }
+            .welcome-split p { margin-left: auto; margin-right: auto; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .welcome-panel video { display: none; }
+        }
+        /* Snow highlight on the step headings */
+        .story-guide-flow .step-highlight {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: fit-content;
+            max-width: 100%;
+            box-sizing: border-box;
+            margin: 0 auto 12px;
+            padding: 12px 28px;
+            border-radius: 999px;
+            color: #fff;
+            background: linear-gradient(120deg, var(--primary-dark), var(--primary) 65%, #a8406f);
+        }
+        .story-guide-flow .story-chapter .step-highlight { margin-left: 0; }
+        .story-guide-flow .step-highlight i { color: #fff; }
+        .step-highlight video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            mix-blend-mode: screen;
+            z-index: -1;
+            pointer-events: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .step-highlight video { display: none; }
+        }
+        /* "Saved seat" ticket */
+        .welcome-split { grid-template-columns: 1fr 340px; }
+        .welcome-split .welcome-panel {
+            height: auto;
+            width: 100%;
+            border-radius: 20px;
+            transform: rotate(3deg);
+        }
+        .invite { position: relative; color: #fff; text-align: center; }
+        .invite h2 { text-wrap: balance; margin: 0; padding: 48px 24px; font-size: 2.3rem; line-height: 1.15; font-weight: 800; color: #fff; }
+        .welcome-split .invite p {
+            position: relative;
+            margin: 0;
+            padding: 18px;
+            border-top: 2px dashed var(--primary);
+            background: #fff;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        /* notches at each end of the tear line */
+        .invite p::before, .invite p::after {
+            content: "";
+            position: absolute;
+            top: -12px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #fffcfd;
+        }
+        .invite p::before { left: -11px; }
+        .invite p::after { right: -11px; }
+        .welcome-split .welcome-panel { border: 2px solid var(--primary); box-sizing: border-box; }
+        @media (max-width: 768px) {
+            .welcome-split { grid-template-columns: 1fr 280px; gap: 24px; }
+        }
+        @media (max-width: 768px) {
+            .welcome-split .welcome-panel { order: 1; height: auto; max-width: 340px; border-radius: 16px; transform: rotate(2deg); }
+            .invite h2 { padding: 26px 16px; font-size: 1.6rem; }
+            .welcome-split .invite p { padding: 12px; font-size: 0.9rem; }
+        }
+        /* Keep tablet navigation on one line, as on the other pages */
+        .nav-links a, .nav-button { white-space: nowrap; }
+        @media (min-width: 769px) and (max-width: 960px) {
+            .nav-links { gap: 18px; }
+            .nav-button { padding: 10px 16px; }
+        }
     </style>
 </head>
 
@@ -954,10 +1070,21 @@
 <br>
     <!-- STORYTELLING HEADER -->
     <header class="story-header reveal">
-        <div class="container">
+        <div class="container welcome-split">
+            <div class="welcome-panel">
+                <video autoplay muted loop playsinline aria-hidden="true">
+                    <source src="props/snow fall.mp4" type="video/mp4">
+                </video>
+                <div class="invite">
+                    <h2>We’ve saved you a seat</h2>
+                    <p>Sunday mornings at New City</p>
+                </div>
+            </div>
+            <div>
             <span class="badge">Your First Step</span>
             <h1>Your Journey to <span class="text-gradient">New City Church</span></h1>
             <p>Stepping into a new church for the first time can raise a lot of questions. We want to make your experience as smooth, relaxed, and welcoming as possible from the moment you arrive.</p>
+        </div>
         </div>
     </header>
 
@@ -991,7 +1118,7 @@
         <div class="container">
 
             <div class="section-title-center reveal">
-                <h2>Step 1: Getting Here &amp; Parking</h2>
+                <h2 class="step-highlight"><video autoplay muted loop playsinline aria-hidden="true"><source src="props/snow fall.mp4" type="video/mp4"></video>Step 1: Getting Here &amp; Parking</h2>
                 <p>Everything you need to find us easily on a Sunday morning.</p>
             </div>
 
@@ -1022,7 +1149,7 @@
             </div>
 
             <div style="margin-top:40px;" class="section-title-center reveal">
-                <h2>Step 2: Walking Through the Doors</h2>
+                <h2 class="step-highlight"><video autoplay muted loop playsinline aria-hidden="true"><source src="props/snow fall.mp4" type="video/mp4"></video>Step 2: Walking Through the Doors</h2>
                 <p>A glimpse into what our Sunday morning gatherings look and feel like.</p>
             </div>
 
@@ -1068,7 +1195,7 @@
 
             <!-- EXPLORE FURTHER -->
             <div class="story-chapter reveal">
-                <h3><i class="ph ph-compass"></i> Step 3: Want to explore faith or community further?</h3>
+                <h3 class="step-highlight"><video autoplay muted loop playsinline aria-hidden="true"><source src="props/snow fall.mp4" type="video/mp4"></video><i class="ph ph-compass"></i> Step 3: Want to explore faith or community further?</h3>
                 <p style="color:var(--text-muted);font-size:.95rem;line-height:1.6;margin-bottom:20px;">
                     New City Church is part of the FIEC. Beyond Sundays, we meet in weekly homegroups, youth groups, and special interest gatherings throughout Milton Keynes.
                 </p>
@@ -1199,7 +1326,7 @@
             });
 
             window.addEventListener('resize', function() {
-                if (window.innerWidth > 900) {
+                if (window.innerWidth > 768) {
                     closeMobileMenu();
                 }
             });
@@ -1303,7 +1430,7 @@
         // =========================================
 
         function initFooterSheet() {
-            const mq = window.matchMedia('(max-width: 900px)');
+            const mq = window.matchMedia('(max-width: 768px)');
             const footer = document.getElementById('siteFooter');
             const handle = document.getElementById('footerHandle');
             const panel = document.getElementById('footerPanel');

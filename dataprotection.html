@@ -997,6 +997,15 @@
                 transition: none !important;
             }
         }
+        /* Keep tablet navigation on one line, as on the other pages */
+        .nav-links a, .nav-button { white-space: nowrap; }
+        @media (min-width: 769px) and (max-width: 960px) {
+            .nav-links { gap: 18px; }
+            .nav-button { padding: 10px 16px; }
+        }
+        /* Same spacing between boxes as the About Us page */
+        .accordion-group { gap: 16px; }
+        .accordion-group details { margin-top: 0; margin-bottom: 0; }
     </style>
 </head>
 

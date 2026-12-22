@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -978,6 +977,39 @@
                 transition: none !important;
             }
         }
+
+        /* ==========================================================
+           VIDEO BANNER: PLAN YOUR VISIT BOX
+           ========================================================== */
+        .visit-highlight.video-strip {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            max-width: none;
+            padding: 64px 32px;
+            border: 0;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(120deg, var(--primary-dark), var(--primary) 65%, #a8406f);
+            box-shadow: var(--shadow-hover);
+        }
+        .video-strip video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            mix-blend-mode: screen;
+            z-index: -1;
+        }
+        .visit-highlight.video-strip p { color: var(--white); }
+        .video-strip .bottom-button { background: var(--white); color: var(--primary); }
+        .video-strip .bottom-button:hover { background: var(--primary-light); }
+        @media (max-width: 768px) {
+            .visit-highlight.video-strip { padding: 40px 20px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .video-strip video { display: none; }
+        }
     </style>
 </head>
 
@@ -1057,13 +1089,6 @@
 
         </div>
     </nav>
-
-    <!-- Spacer below the fixed navigation -->
-    <br>
-
-    <!-- ==========================================================
-         PAGE HEADER
-         ========================================================== -->
 
     <header class="belief-header reveal">
         <div class="container narrow">
@@ -1401,7 +1426,10 @@
                  PLAN YOUR VISIT
                  ====================================================== -->
 
-            <div class="visit-highlight reveal">
+            <div class="visit-highlight video-strip reveal">
+                <video autoplay muted loop playsinline aria-hidden="true">
+                    <source src="props/snow fall.mp4" type="video/mp4">
+                </video>
                 <p>
                     If you're new to New City Church MK, we'd love to welcome
                     you personally and help you get connected. Click below

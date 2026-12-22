@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -787,7 +786,7 @@
         }
 
         /* Mobile/tablet navigation */
-        @media (max-width: 900px) {
+        @media (max-width: 768px) {
             .nav-container {
                 min-height: 70px;
                 padding: 10px 20px;
@@ -1191,6 +1190,43 @@
                 transition: none !important;
             }
         }
+        /* ==========================================================
+           VIDEO STAGE: LIVE SERMON
+           ========================================================== */
+        .live-stream-banner.video-strip,
+        .spotify-archive-card.video-strip {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            border: 0;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(120deg, var(--primary-dark), var(--primary) 65%, #a8406f);
+            box-shadow: var(--shadow-hover);
+        }
+        .strip-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            mix-blend-mode: screen;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .video-strip h2,
+        .video-strip > p,
+        .video-strip .live-status,
+        .video-strip .live-status strong { color: var(--white); }
+        .live-stream-banner.video-strip > p { margin-left: auto; margin-right: auto; }
+        .spotify-archive-card .archive-header h2,
+        .spotify-archive-card .archive-header p,
+        .spotify-archive-card .archive-icon,
+        .spotify-archive-card .archive-footer-text,
+        .spotify-archive-card .archive-footer-text p { color: var(--white); }
+        .spotify-archive-card .archive-header p { margin-left: auto; margin-right: auto; }
+        @media (prefers-reduced-motion: reduce) {
+            .strip-video { display: none; }
+        }
     </style>
 </head>
 
@@ -1282,7 +1318,10 @@
             </div>
 
             <!-- LIVE STREAM BANNER -->
-            <div class="live-stream-banner reveal">
+            <div class="live-stream-banner video-strip reveal">
+                <video class="strip-video" autoplay muted loop playsinline aria-hidden="true">
+                    <source src="props/snow fall.mp4" type="video/mp4">
+                </video>
                 <div class="live-status">
                     <span class="live-dot"></span>
                     <strong>DON'T MISS OUT</strong>
@@ -1319,7 +1358,10 @@
             </div>
 
             <!-- AUDIO SERMONS ARCHIVE CARD -->
-            <div class="spotify-archive-card reveal">
+            <div class="spotify-archive-card video-strip reveal">
+                <video class="strip-video" autoplay muted loop playsinline aria-hidden="true">
+                    <source src="props/snow fall.mp4" type="video/mp4">
+                </video>
                 <div class="archive-header">
                     <i class="ph-fill ph-headphones-stereo archive-icon" aria-hidden="true"></i>
                     <h2>Catch Up On Past Sermons</h2>
@@ -1540,7 +1582,7 @@
             });
 
             window.addEventListener('resize', function () {
-                if (window.innerWidth > 900) {
+                if (window.innerWidth > 768) {
                     closeMobileMenu();
                 }
             });
